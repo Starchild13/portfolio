@@ -581,10 +581,107 @@ function initThemeToggle() {
   });
 }
 
+/* ── Language Translation Switcher (EN / FR / DE / IT / PT) ── */
+
+function initLanguageToggle() {
+  const selectEl = document.getElementById('lang-select');
+  if (!selectEl) return;
+
+  const originalTextMap = new WeakMap();
+  const skipTags = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'SELECT', 'OPTION']);
+
+  const collectTextNodes = () => {
+    const nodes = [];
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          let parent = node.parentElement;
+          while (parent) {
+            if (skipTags.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
+            if (parent.classList && parent.classList.contains('flap')) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            parent = parent.parentElement;
+          }
+          if (!node.nodeValue || !node.nodeValue.trim()) {
+            return NodeFilter.FILTER_SKIP;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      }
+    );
+    let current;
+    while ((current = walker.nextNode())) {
+      nodes.push(current);
+    }
+    return nodes;
+  };
+
+  const applyLanguage = (lang) => {
+    const dict =
+      lang !== 'en' && window.PORTFOLIO_TRANSLATIONS
+        ? window.PORTFOLIO_TRANSLATIONS[lang] || {}
+        : null;
+
+    document.documentElement.setAttribute('lang', lang);
+
+    const nodes = collectTextNodes();
+    nodes.forEach((node) => {
+      if (!originalTextMap.has(node)) {
+        originalTextMap.set(node, node.nodeValue);
+      }
+      const origRaw = originalTextMap.get(node);
+      if (lang === 'en' || !dict) {
+        node.nodeValue = origRaw;
+        return;
+      }
+      const normalized = origRaw.replace(/\s+/g, ' ').trim();
+      const translated = dict[normalized];
+      if (translated) {
+        const leading = origRaw.match(/^\s*/)[0];
+        const trailing = origRaw.match(/\s*$/)[0];
+        node.nodeValue = leading + translated + trailing;
+      } else {
+        node.nodeValue = origRaw;
+      }
+    });
+
+    // Translate input placeholders
+    document.querySelectorAll('[placeholder]').forEach((el) => {
+      if (!el.hasAttribute('data-orig-placeholder')) {
+        el.setAttribute('data-orig-placeholder', el.getAttribute('placeholder'));
+      }
+      const origPh = el.getAttribute('data-orig-placeholder');
+      if (lang === 'en' || !dict) {
+        el.setAttribute('placeholder', origPh);
+      } else {
+        el.setAttribute('placeholder', dict[origPh.trim()] || origPh);
+      }
+    });
+
+    localStorage.setItem('portfolio_lang', lang);
+  };
+
+  const savedLang = localStorage.getItem('portfolio_lang') || 'en';
+  if (['en', 'fr', 'de', 'it', 'pt'].includes(savedLang)) {
+    selectEl.value = savedLang;
+    if (savedLang !== 'en') {
+      applyLanguage(savedLang);
+    }
+  }
+
+  selectEl.addEventListener('change', (e) => {
+    applyLanguage(e.target.value);
+  });
+}
+
 /* ── Entry Point ──────────────────────────────────────────── */
 
 function init() {
   initThemeToggle();
+  initLanguageToggle();
   initReveal();
   initStickyHeader();
   initActiveNav();

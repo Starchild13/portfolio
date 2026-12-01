@@ -114,6 +114,27 @@
   transform: translateY(-1px);
 }
 
+.lang-select {
+  height: 38px;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.lang-select:hover,
+.lang-select:focus-visible {
+  border-color: var(--accent-light);
+  background: var(--accent-bg);
+}
+
 /* ── Reset & Base ────────────────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
