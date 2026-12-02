@@ -2789,3 +2789,104 @@ a {
     aspect-ratio: 11 / 12;
   }
 }
+
+
+/* ── Mobile Button-Like Tabs & Segmented Controls ───────── */
+@media (max-width: 1080px) {
+  .nav--open .nav__links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background: var(--bg);
+  }
+
+  .nav--open .nav__links li {
+    width: 100%;
+  }
+
+  .nav--open .nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 0.9rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+  }
+
+  .nav--open .nav__link:hover,
+  .nav--open .nav__link.active {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    gap: 0.4rem;
+    padding: 0.35rem;
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    scrollbar-width: none;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    white-space: nowrap;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+  }
+
+  .filter-btn.active {
+    background: var(--bg-card);
+    color: var(--accent);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hero__chips .chip {
+    min-height: 38px;
+    padding: 0.45rem 0.85rem;
+    border-radius: 12px;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+@media (max-width: 360px) {
+  .nav--open .nav__links {
+    grid-template-columns: 1fr;
+  }
+}
