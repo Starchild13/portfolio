@@ -380,6 +380,11 @@
             <div class="pro-tip">
               <strong>💡 Pro Tip:</strong> ${formatInlineCode(q.proTip)}
             </div>
+            ${
+              docInfo?.rhyme
+                ? `<div class="rhyme-box"><strong>🎵 Memory Rhyme:</strong> ${escapeHtml(docInfo.rhyme)}</div>`
+                : ""
+            }
           </div>
           <div class="quiz-actions">
             <button class="btn btn-primary" id="btn-next-quiz">
@@ -1237,7 +1242,12 @@
                    </div>
                    <div class="legend-box">
                      <strong>🌟 ${escapeHtml(window.ACADEMY_EXTRA.docsByTrack[card.track].legend)}</strong>
-                   </div>`
+                   </div>
+                   ${
+                     window.ACADEMY_EXTRA.docsByTrack[card.track].rhyme
+                       ? `<div class="rhyme-box"><strong>🎵 Rhyme:</strong> ${escapeHtml(window.ACADEMY_EXTRA.docsByTrack[card.track].rhyme)}</div>`
+                       : ""
+                   }`
                 : ""
             }
             <pre class="code-block"><code>${escapeHtml(card.snippet)}</code></pre>

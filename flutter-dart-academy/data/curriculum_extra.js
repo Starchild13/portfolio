@@ -11,6 +11,7 @@ window.ACADEMY_EXTRA = {
       story:
         "Think of `var` as a sealed shipping box whose label is printed the moment you pack it. `final` is a locker you can only lock once. `const` is a statue carved at the factory before the app even ships.",
       legend: "Filip Hráček (Flutter Team): 'Use const wherever the compiler lets you—it turns runtime work into zero-cost compile-time identity.'",
+      rhyme: "var locks the type, final locks the name, const locks the value before you start the game!",
     },
     "stage-2-oop-null": {
       label: "Dart Sound Null Safety",
@@ -18,6 +19,7 @@ window.ACADEMY_EXTRA = {
       story:
         "Null safety is a nightclub bouncer: `String` means you MUST have a valid ID to enter; `String?` means you're on the 'maybe' list and every room checks `?.` or `??` before letting you act.",
       legend: "Bob Nystrom (Dart Team): 'Null safety shifts null-reference bugs from 2 AM production crashes to instant red squiggles in your IDE.'",
+      rhyme: "Question mark means maybe, double-question saves the day; dot-question checks safely so your app won't crash away!",
     },
     "stage-3-first-ui": {
       label: "Flutter Widget Catalog",
@@ -25,6 +27,7 @@ window.ACADEMY_EXTRA = {
       story:
         "`MaterialApp` is the whole apartment building (shared power, hallways, theme). `Scaffold` is your individual apartment (kitchen, living room, floating action button).",
       legend: "Craig Labenz (Flutter DevRel): 'Everything is a widget—but remember widgets are just cheap blueprints, not the pixels themselves.'",
+      rhyme: "MaterialApp is the building, Scaffold is the room; Stateless stays still, Stateful lets changes bloom!",
     },
     "stage-4-layout": {
       label: "Understanding Constraints",
@@ -32,6 +35,7 @@ window.ACADEMY_EXTRA = {
       story:
         "The Strict Tailor: The Parent hands down a tape measure ('You must be between 0 and 300px wide'). The Child picks its size ('I'll be 180px'). Then the Parent decides where to pin it on the wall.",
       legend: "Marcelo Glasberg & Flutter Docs: 'Constraints go down. Sizes go up. Parent sets position. Memorize those 9 words and 90% of layout bugs vanish.'",
+      rhyme: "Constraints go down, sizes go up, parent picks the spot—wrap ListView in Expanded so your Column won't get hot!",
     },
     "stage-5-async-state": {
       label: "Dart Async & State Management",
@@ -39,6 +43,7 @@ window.ACADEMY_EXTRA = {
       story:
         "A `Future` is ordering one coffee and getting a buzzer. A `Stream` is a sushi conveyor belt—plates keep arriving over time until the kitchen closes.",
       legend: "Remi Rousselet (Creator of Provider & Riverpod): 'Keep state as local as possible, and lift it only as high as the lowest common ancestor that needs it.'",
+      rhyme: "Future gives one, Stream gives a flow; check if it's mounted before you pop or go!",
     },
     "stage-6-architecture": {
       label: "Flutter Architectural Overview",
@@ -46,6 +51,7 @@ window.ACADEMY_EXTRA = {
       story:
         "The Architect (Widget) draws a new blueprint every frame. The Site Manager (Element) compares the new blueprint to the old one and keeps the building standing. The Painter (RenderObject) only repaints the wall that changed.",
       legend: "Ian Hickson (Flutter Co-Founder): 'The Element tree is why Flutter can rebuild thousands of Widgets per second at 120fps without breaking a sweat.'",
+      rhyme: "Widget is the plan, Element's the glue, RenderObject paints the pixels just for you!",
     },
     "stage-7-nav-forms": {
       label: "Flutter Navigation & Forms",
@@ -53,6 +59,7 @@ window.ACADEMY_EXTRA = {
       story:
         "Declarative routing (`GoRouter`) is like a train timetable: given any URL, the app knows the exact stack of stations to display—no matter how the user arrived.",
       legend: "Flutter Docs: 'Use Form + GlobalKey<FormState> to validate all fields together, and always dispose TextEditingControllers.'",
+      rhyme: "GlobalKey checks the Form, GoRouter maps the track; dispose your controllers so no memory leaks come back!",
     },
     "stage-8-testing-prod": {
       label: "Testing & Performance Profiling",
@@ -60,6 +67,7 @@ window.ACADEMY_EXTRA = {
       story:
         "Widget tests are a time machine: `tester.pump()` steps forward one frame at a time so you can inspect loading states, animations, and taps deterministically.",
       legend: "Majid Hajian (Flutter GDE): 'Fast, deterministic widget tests give you the confidence to refactor production apps every single day.'",
+      rhyme: "pump() ticks a single frame, pumpAndSettle() waits till done; test your widgets early so production bugs are none!",
     },
     "stage-9-api-screens": {
       label: "Networking & Fetch Data",
@@ -67,6 +75,7 @@ window.ACADEMY_EXTRA = {
       story:
         "Your API layer is a border checkpoint: raw JSON (`Map<String, dynamic>`) is checked, validated (`statusCode == 200`), and converted into a typed Dart passport (`User.fromJson`) before entering your UI screens.",
       legend: "Flutter Docs: 'Always handle loading, error, and offline states explicitly—never assume the network is fast or reliable.'",
+      rhyme: "Check the status 200, decode into a class; guard with try and catch so offline errors pass!",
     },
   },
 
