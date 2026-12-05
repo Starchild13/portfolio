@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DartPulse — Fast, Meaningful Flutter &amp; Dart Mastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation & Player Stats -->
+    <header class="topbar">
+      <div class="brand" role="button" tabindex="0" data-nav="dashboard">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div>
+          <span class="brand-name">DartPulse</span>
+          <span class="brand-sub">Flutter &amp; Dart Mastery</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main Navigation">
+        <button class="nav-btn active" data-nav="dashboard">Dashboard</button>
+        <button class="nav-btn" data-nav="quizzes">Deep Quizzes</button>
+        <button class="nav-btn" data-nav="diagrams">Fill-in Diagrams</button>
+        <button class="nav-btn" data-nav="codelab">Code Lab</button>
+        <button class="nav-btn" data-nav="games">Daily Games</button>
+        <button class="nav-btn" data-nav="interview">Interview &amp; Projects</button>
+        <button class="nav-btn" data-nav="atlas">Concept Atlas</button>
+      </nav>
+
+      <div class="hud-stats">
+        <div class="hud-pill streak-pill" title="Daily Learning Streak">
+          <span>🔥</span>
+          <strong id="hud-streak">1</strong>
+          <span class="hud-label">day</span>
+        </div>
+        <div class="hud-pill xp-pill" title="Total Experience Points">
+          <span>✦</span>
+          <strong id="hud-xp">0</strong>
+          <span class="hud-label">XP</span>
+        </div>
+        <div class="hud-pill level-pill" id="hud-level">Widget Apprentice</div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== DASHBOARD ==================== -->
+      <section id="view-dashboard" class="view active">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <span class="eyebrow">MEANINGFUL SPEED LEARNING</span>
+            <h1>Master Flutter &amp; Dart by mental models, not memorization.</h1>
+            <p>
+              Every quiz teaches <em>why</em> the framework behaves that way, every diagram
+              builds your architectural intuition, and daily games lock it into muscle memory.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btn-smart-review">
+                🧠 Smart Review (<span id="smart-review-count">0</span> due)
+              </button>
+              <button class="btn btn-secondary" data-nav="games">
+                🎮 Play Today's Daily Games
+              </button>
+            </div>
+          </div>
+
+          <div class="daily-quest-card">
+            <div class="quest-header">
+              <h3>Today's Daily Quest</h3>
+              <span class="quest-date" id="today-date-label"></span>
+            </div>
+            <ul class="quest-list" id="daily-quest-list">
+              <!-- Populated by app.js -->
+            </ul>
+            <div class="quest-footer">
+              <span id="quest-progress-text">0 / 3 completed</span>
+              <div class="progress-bar">
+                <div class="progress-fill" id="quest-progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Foundation-Up Roadmap (Stage 1 → Stage 6)</h2>
+          <span class="muted">Start at Stage 1 and build upward, or jump to any stage</span>
+        </div>
+        <div class="tracks-grid" id="tracks-grid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="quick-launch-grid">
+          <div class="launch-card" data-nav="diagrams">
+            <div class="launch-icon">🧩</div>
+            <div>
+              <h3>Fill-in Architecture Diagrams</h3>
+              <p>Complete 7 interactive diagrams from Null Safety &amp; App Anatomy up to the Three Trees &amp; Isolates.</p>
+            </div>
+            <span class="launch-arrow">→</span>
+          </div>
+          <div class="launch-card" data-nav="games">
+            <div class="launch-icon">🕹️</div>
+            <div>
+              <h3>4 Daily Brain Games</h3>
+              <p>Daily 5 Speed Sprint, Widget Tree Builder, Type &amp; Null-Safety Match, and Constraint Crisis Debugger.</p>
+            </div>
+            <span class="launch-arrow">→</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DEEP QUIZZES ==================== -->
+      <section id="view-quizzes" class="view">
+        <div class="view-toolbar">
+          <div>
+            <h2>Deep Conceptual Quizzes</h2>
+            <p class="muted">Predict outputs, hunt subtle bugs, and build rock-solid Flutter intuition.</p>
+          </div>
+          <div class="filter-row">
+            <select id="quiz-track-filter" aria-label="Filter by track">
+              <option value="all">All Tracks</option>
+            </select>
+            <select id="quiz-diff-filter" aria-label="Filter by difficulty">
+              <option value="all">All Levels</option>
+              <option value="Foundations">Foundations</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Architecture">Architecture</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" id="btn-quiz-smart-mode">
+              🎯 Smart Review Mode
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-stage" id="quiz-stage">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- ==================== FILL-IN DIAGRAMS ==================== -->
+      <section id="view-diagrams" class="view">
+        <div class="view-toolbar">
+          <div>
+            <h2>Interactive Fill-in Diagrams</h2>
+            <p class="muted">Select a slot on the diagram (or click a chip below) to assemble the mental model.</p>
+          </div>
+          <div class="diagram-selector" id="diagram-selector">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="diagram-workspace" id="diagram-workspace">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- ==================== DAILY GAMES ==================== -->
+      <section id="view-games" class="view">
+        <div class="view-toolbar">
+          <div>
+            <h2>Daily Flutter &amp; Dart Games</h2>
+            <p class="muted">Fresh daily challenges seeded by today's date — plus endless practice anytime.</p>
+          </div>
+          <div class="game-mode-pills" id="game-selector">
+            <button class="game-tab active" data-game="sprint">⚡ Daily 5 Sprint</button>
+            <button class="game-tab" data-game="tree">🌳 Widget Tree Builder</button>
+            <button class="game-tab" data-game="match">🔗 Type &amp; Null Match</button>
+            <button class="game-tab" data-game="crisis">🚨 Constraint Crisis</button>
+          </div>
+        </div>
+
+        <div class="game-stage" id="game-stage">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- ==================== CODE LAB ==================== -->
+      <section id="view-codelab" class="view">
+        <div class="view-toolbar">
+          <div>
+            <h2>Code Lab: Match &amp; Add Comments</h2>
+            <p class="muted">Explain every line of Dart &amp; Flutter code from Stage 1 to Stage 6.</p>
+          </div>
+          <div class="diagram-selector" id="codelab-stage-selector">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+        <div id="codelab-stage">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- ==================== INTERVIEW & PROJECTS ==================== -->
+      <section id="view-interview" class="view">
+        <div class="view-toolbar">
+          <div>
+            <h2>Portfolio Defense &amp; Post-Interview</h2>
+            <p class="muted">Quiz yourself on your own Starchild13 projects &amp; first-90-days production skills.</p>
+          </div>
+        </div>
+        <div id="interview-stage">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- ==================== CONCEPT ATLAS ==================== -->
+      <section id="view-atlas" class="view">
+        <div class="view-toolbar">
+          <div>
+            <h2>Concept Atlas</h2>
+            <p class="muted">High-signal mental models you can review in 60 seconds.</p>
+          </div>
+        </div>
+        <div class="atlas-grid" id="atlas-grid">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/curriculum.js"></script>
+  <script src="data/curriculum_extra.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+/**
+ * curriculum_extra.js — Stories, Official Docs, Code Lab (Match & Add Comments),
+ * Portfolio Project Quizzes (starchild13), and Post-Interview Exercises.
+ */
+
+window.ACADEMY_EXTRA = {
+  docsByTrack: {
+    "stage-1-dart-basics": {
+      label: "Dart Tour: Variables & Functions",
+      url: "https://dart.dev/language/variables",
+      story:
+        "Think of `var` as a sealed shipping box whose label is printed the moment you pack it. `final` is a locker you can only lock once. `const` is a statue carved at the factory before the app even ships.",
+      legend: "Filip Hráček (Flutter Team): 'Use const wherever the compiler lets you—it turns runtime work into zero-cost compile-time identity.'",
+    },
+    "stage-2-oop-null": {
+      label: "Dart Sound Null Safety",
+      url: "https://dart.dev/null-safety",
+      story:
+        "Null safety is a nightclub bouncer: `String` means you MUST have a valid ID to enter; `String?` means you're on the 'maybe' list and every room checks `?.` or `??` before letting you act.",
+      legend: "Bob Nystrom (Dart Team): 'Null safety shifts null-reference bugs from 2 AM production crashes to instant red squiggles in your IDE.'",
+    },
+    "stage-3-first-ui": {
+      label: "Flutter Widget Catalog",
+      url: "https://docs.flutter.dev/ui/widgets",
+      story:
+        "`MaterialApp` is the whole apartment building (shared power, hallways, theme). `Scaffold` is your individual apartment (kitchen, living room, floating action button).",
+      legend: "Craig Labenz (Flutter DevRel): 'Everything is a widget—but remember widgets are just cheap blueprints, not the pixels themselves.'",
+    },
+    "stage-4-layout": {
+      label: "Understanding Constraints",
+      url: "https://docs.flutter.dev/ui/layout/constraints",
+      story:
+        "The Strict Tailor: The Parent hands down a tape measure ('You must be between 0 and 300px wide'). The Child picks its size ('I'll be 180px'). Then the Parent decides where to pin it on the wall.",
+      legend: "Marcelo Glasberg & Flutter Docs: 'Constraints go down. Sizes go up. Parent sets position. Memorize those 9 words and 90% of layout bugs vanish.'",
+    },
+    "stage-5-async-state": {
+      label: "Dart Async & State Management",
+      url: "https://docs.flutter.dev/data-and-backend/state-mgmt/intro",
+      story:
+        "A `Future` is ordering one coffee and getting a buzzer. A `Stream` is a sushi conveyor belt—plates keep arriving over time until the kitchen closes.",
+      legend: "Remi Rousselet (Creator of Provider & Riverpod): 'Keep state as local as possible, and lift it only as high as the lowest common ancestor that needs it.'",
+    },
+    "stage-6-architecture": {
+      label: "Flutter Architectural Overview",
+      url: "https://docs.flutter.dev/resources/architectural-overview",
+      story:
+        "The Architect (Widget) draws a new blueprint every frame. The Site Manager (Element) compares the new blueprint to the old one and keeps the building standing. The Painter (RenderObject) only repaints the wall that changed.",
+      legend: "Ian Hickson (Flutter Co-Founder): 'The Element tree is why Flutter can rebuild thousands of Widgets per second at 120fps without breaking a sweat.'",
+    },
+  },
+
+  codeChallenges: [
+    {
+      id: "cc-s1",
+      stage: "Stage 1: Dart Foundations",
+      title: "Variables, Final & Arrow Functions",
+      docUrl: "https://dart.dev/language/functions",
+      lines: [
+        { code: "const double taxRate = 0.15;", comment: "Compile-time constant known before the app runs" },
+        { code: "final createdAt = DateTime.now();", comment: "Single-assignment variable computed at runtime" },
+        { code: "double calcTotal(double price) => price * (1 + taxRate);", comment: "Single-expression arrow function returning a double" },
+      ],
+    },
+    {
+      id: "cc-s2",
+      stage: "Stage 2: Null Safety & OOP",
+      title: "Safe Null Handling & Fallback",
+      docUrl: "https://dart.dev/null-safety/understanding-null-safety",
+      lines: [
+        { code: "String? nickname;", comment: "Nullable String that can hold text or null" },
+        { code: "final len = nickname?.length ?? 0;", comment: "Safely reads length or falls back to 0 if null" },
+        { code: "nickname ??= 'DartDev';", comment: "Assigns 'DartDev' only if nickname is currently null" },
+      ],
+    },
+    {
+      id: "cc-s3",
+      stage: "Stage 3: First Flutter UI",
+      title: "StatelessWidget & Scaffold",
+      docUrl: "https://docs.flutter.dev/ui/widgets/material",
+      lines: [
+        { code: "class HomeScreen extends StatelessWidget {", comment: "Immutable widget with no internal mutable State" },
+        { code: "  const HomeScreen({super.key});", comment: "Const constructor enabling rebuild short-circuiting" },
+        { code: "  Widget build(BuildContext context) => Scaffold(", comment: "Describes the screen skeleton using BuildContext" },
+      ],
+    },
+    {
+      id: "cc-s4",
+      stage: "Stage 4: Layout & Constraints",
+      title: "Preventing Row Overflow with Expanded",
+      docUrl: "https://docs.flutter.dev/ui/layout/constraints",
+      lines: [
+        { code: "Row(children: [", comment: "Lays out children horizontally with unbounded main-axis width" },
+        { code: "  const Icon(Icons.star),", comment: "Fixed-size leading icon skipped during rebuilds" },
+        { code: "  Expanded(child: Text(longTitle)),", comment: "Tightly bounds Text width to remaining Row space" },
+      ],
+    },
+    {
+      id: "cc-s5",
+      stage: "Stage 5: Async & State",
+      title: "Safe Async Call with Mounted Guard",
+      docUrl: "https://docs.flutter.dev/cookbook/networking/fetch-data",
+      lines: [
+        { code: "Future<void> save() async {", comment: "Asynchronous method returning a Future" },
+        { code: "  await api.postData();", comment: "Pauses this function without blocking the UI thread" },
+        { code: "  if (!mounted) return;", comment: "Guards against using context after widget disposal" },
+      ],
+    },
+    {
+      id: "cc-s6",
+      stage: "Stage 6: Under the Hood",
+      title: "Preserving State with ValueKey",
+      docUrl: "https://docs.flutter.dev/development/ui/widgets-intro#keys",
+      lines: [
+        { code: "ListView.builder(", comment: "Lazily builds only visible list items on screen" },
+        { code: "  itemCount: items.length,", comment: "Tells the sliver viewport total item count" },
+        { code: "  itemBuilder: (_, i) => TodoTile(key: ValueKey(items[i].id)),", comment: "Pins each Element/State to its item ID across reorders" },
+      ],
+    },
+  ],
+
+  portfolioQuizzes: [
+    {
+      id: "pq-namer",
+      project: "Namer (Flutter + Provider)",
+      url: "https://starchild13.github.io/portfolio/",
+      prompt: "In your **Namer** Flutter app (using `provider`), why do you use `context.watch<MyAppState>()` in `build()` vs `context.read<MyAppState>()` inside an `onPressed` callback?",
+      options: [
+        "`watch` subscribes the widget to rebuild when `notifyListeners()` fires; `read` fetches the state once without subscribing.",
+        "`read` rebuilds the whole app; `watch` only works in `initState`.",
+        "They are identical; `read` is just deprecated.",
+        "`watch` persists data to local storage automatically.",
+      ],
+      answer: 0,
+      meaning:
+        "In an interview, explaining `watch` (subscribe in `build`) vs `read` (one-off action in callbacks) proves you understand `InheritedWidget` dependency registration and avoiding unnecessary rebuilds!",
+    },
+    {
+      id: "pq-moodie",
+      project: "moodie (Cross-Platform Flutter)",
+      url: "https://starchild13.github.io/portfolio/",
+      prompt: "For a cross-platform mood tracking app like **moodie**, how do you keep the UI responsive when saving or loading mood history?",
+      options: [
+        "Use `async`/`await` for disk/network I/O and cache the `Future` in `initState()` (or a controller) rather than calling it inside `build()`.",
+        "Call `Future.wait` directly inside `build()` on every frame.",
+        "Block `main()` until all history loads.",
+        "Use `GlobalKey` for every mood card.",
+      ],
+      answer: 0,
+      meaning:
+        "Interviewers love hearing that you separate I/O (`async/await`) from `build()`, and never trigger side effects inside `build()`.",
+    },
+    {
+      id: "pq-factor",
+      project: "Factor_App (Dart Education App)",
+      url: "https://starchild13.github.io/portfolio/",
+      prompt: "In **Factor_App**, if you compute large prime factorizations on user input, what happens if it takes >16ms on the main Isolate—and how do you fix it?",
+      options: [
+        "It drops frames (jank); offload heavy CPU math to `await Isolate.run(() => factorize(n))`.",
+        "Nothing happens; Dart `async` automatically uses all CPU cores.",
+        "Wrap the math in `const`.",
+        "Use `Expanded` around the `Text` widget.",
+      ],
+      answer: 0,
+      meaning:
+        "Connecting frame budget (16.6ms at 60fps / 8.3ms at 120fps) to `Isolate.run()` for CPU-bound work is a classic senior-level interview answer.",
+    },
+    {
+      id: "pq-compose",
+      project: "TickerBoard / Card-Studio (Compose → Flutter)",
+      url: "https://starchild13.github.io/portfolio/",
+      prompt: "You've built apps in both **Jetpack Compose** (`TickerBoard`, `Card-Studio`) and **Flutter** (`Namer`, `moodie`). How do their mental models compare?",
+      options: [
+        "Both are declarative (`UI = f(state)`): Compose uses `@Composable` functions + `remember`; Flutter uses immutable `Widget`s + `Element`/`State`.",
+        "Compose is declarative while Flutter is XML-based imperative.",
+        "Flutter has no state; Compose has no layout constraints.",
+        "Both compile to JavaScript.",
+      ],
+      answer: 0,
+      meaning:
+        "Being able to bridge Jetpack Compose and Flutter in an interview makes you stand out immediately as a versatile cross-platform mobile engineer.",
+    },
+  ],
+
+  postInterview: [
+    {
+      title: "Day 1–30: Profile Frame Jank with Flutter DevTools",
+      tag: "Performance",
+      summary: "Open the Performance overlay, spot shader compilation or >16ms `build()` spikes, and add `const` constructors + `RepaintBoundary`.",
+      docUrl: "https://docs.flutter.dev/perf/ui-performance",
+    },
+    {
+      title: "Day 31–60: Write Widget & Golden Tests",
+      tag: "Testing",
+      summary: "Use `testWidgets()` with `WidgetTester.pumpWidget()` and `expect(find.text(...), findsOneWidget)` to lock down regressions.",
+      docUrl: "https://docs.flutter.dev/testing/overview",
+    },
+    {
+      title: "Day 61–90: Audit Accessibility (Semantics) & Disposal",
+      tag: "Production",
+      summary: "Verify every `AnimationController`, `StreamSubscription`, and `TextEditingController` is disposed in `dispose()`, and add `Semantics` labels.",
+      docUrl: "https://docs.flutter.dev/ui/accessibility-and-internationalization/accessibility",
+    },
+  ],
+};
