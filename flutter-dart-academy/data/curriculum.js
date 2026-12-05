@@ -93,7 +93,64 @@ window.ACADEMY_DATA = {
   ],
 
   quizzes: [
-    // --- STAGE 1: DART FOUNDATIONS ---
+    // --- STAGE 1: DART FOUNDATIONS (VERY EASY -> FOUNDATIONS) ---
+    {
+      id: "q-s1-0a",
+      track: "stage-1-dart-basics",
+      difficulty: "Very Easy",
+      type: "Output",
+      prompt: "Where does every Dart & Flutter program start running, and what does this print?",
+      code: `void main() {\n  String greeting = 'Hello, Dart!';\n  print(greeting);\n}`,
+      options: [
+        "Starts in `main()` and prints `Hello, Dart!`.",
+        "Starts in `print()` and returns `void`.",
+        "Fails because `main()` must return an `int`.",
+        "Prints `greeting` literally.",
+      ],
+      answer: 0,
+      meaning:
+        "Every Dart CLI and Flutter app begins execution inside `void main()`. `print(...)` writes to the debug console.",
+      proTip:
+        "In Flutter, `main()` calls `runApp(const MyApp())` to launch your UI.",
+    },
+    {
+      id: "q-s1-0b",
+      track: "stage-1-dart-basics",
+      difficulty: "Very Easy",
+      type: "Concept",
+      prompt: "Which basic Dart type holds `true` or `false`?",
+      code: `bool isLoggedIn = true;\nint score = 10;\ndouble price = 4.99;`,
+      options: [
+        "`bool`",
+        "`int`",
+        "`double`",
+        "`String`",
+      ],
+      answer: 0,
+      meaning:
+        "Dart's core primitive types are `bool` (`true`/`false`), `int` (whole numbers), `double` (decimals), and `String` (text).",
+      proTip:
+        "Use `num` only when a value can be either `int` or `double`.",
+    },
+    {
+      id: "q-s1-0c",
+      track: "stage-1-dart-basics",
+      difficulty: "Very Easy",
+      type: "Output",
+      prompt: "What does this simple `if / else` and string interpolation print?",
+      code: `int lives = 3;\nif (lives > 0) {\n  print('Keep playing! Lives: \$lives');\n} else {\n  print('Game Over');\n}`,
+      options: [
+        "`Keep playing! Lives: 3`",
+        "`Keep playing! Lives: $lives`",
+        "`Game Over`",
+        "Compile error",
+      ],
+      answer: 0,
+      meaning:
+        "Putting `$variable` inside a Dart string (`'Lives: $lives'`) automatically inserts its value—no `+` concatenation needed!",
+      proTip:
+        "For expressions like `lives - 1`, wrap in braces: `'${lives - 1}'`.",
+    },
     {
       id: "q-s1-1",
       track: "stage-1-dart-basics",
@@ -630,6 +687,25 @@ window.ACADEMY_DATA = {
         "Every `Element` inherits an O(1) map of `{Type: InheritedElement}` from its parent, and `dependOnInheritedWidgetOfExactType` subscribes *only* that calling `Element` to rebuild when `updateShouldNotify` returns `true`.",
       proTip:
         "Use `context.read<T>()` inside `onPressed` callbacks so the button doesn't unnecessarily subscribe to rebuilds!",
+    },
+    {
+      id: "q-s6-6",
+      track: "stage-6-architecture",
+      difficulty: "Very Advanced",
+      type: "Concept",
+      prompt: "When using `CustomPainter` for custom 2D graphics, why is `shouldRepaint(covariant oldDelegate)` critical for 120fps performance?",
+      code: `class WavePainter extends CustomPainter {\n  final double phase;\n  WavePainter(this.phase);\n  @override\n  bool shouldRepaint(WavePainter old) => old.phase != phase;\n}`,
+      options: [
+        "Returning `false` when inputs haven't changed skips re-recording canvas commands, and pairing with `RepaintBoundary` isolates repaints.",
+        "Returning `true` disables the GPU.",
+        "`shouldRepaint` runs on a background Isolate.",
+        "`CustomPainter` cannot animate without `setState` on `MaterialApp`.",
+      ],
+      answer: 0,
+      meaning:
+        "`CustomPainter` draws directly onto a `Canvas`. Implementing `shouldRepaint` accurately avoids redundant rasterization, and `RepaintBoundary` gives the canvas its own composited layer.",
+      proTip:
+        "Always check `oldDelegate.prop != prop` in `shouldRepaint` instead of blindly returning `true`.",
     },
 
     // --- STAGE 7: NAVIGATION & FORMS ---
