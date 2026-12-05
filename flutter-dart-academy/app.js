@@ -153,6 +153,7 @@
     if (viewName === "codelab") renderCodeLab();
     if (viewName === "games") renderGameView();
     if (viewName === "interview") renderInterviewView();
+    if (viewName === "rhymes") renderRhymesCentre();
     if (viewName === "atlas") renderAtlas();
   }
 
@@ -1564,6 +1565,93 @@
         renderInterviewView();
       });
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Rhyme Learning Centre
+  // ---------------------------------------------------------------------------
+  let rhymeState = {
+    stage: "all",
+    recallMode: false,
+    revealed: {},
+  };
+
+  function renderRhymesCentre() {
+    const extra = window.ACADEMY_EXTRA;
+    if (!extra) return;
+
+    const sel = document.getElementById("rhyme-stage-filter");
+    if (sel.options.length === 1) {
+      DATA.tracks.forEach((t) => {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.textContent = `${t.icon} ${t.name}`;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", (e) => {
+        rhymeState.stage = e.target.value;
+        renderRhymesCentre();
+      });
+      document
+        .getElementById("btn-rhyme-recall")
+        .addEventListener("click", () => {
+          rhymeState.recallMode = !rhymeState.recallMode;
+          rhymeState.revealed = {};
+          renderRhymesCentre();
+        });
+    }
+
+    document
+      .getElementById("btn-rhyme-recall")
+      .classList.toggle("active-pill", rhymeState.recallMode);
+
+    const tracks =
+      rhymeState.stage === "all"
+        ? DATA.tracks
+        : DATA.tracks.filter((t) => t.id === rhymeState.stage);
+
+    const grid = document.getElementById("rhymes-grid");
+    grid.innerHTML = tracks
+      .map((t) => {
+        const info = extra.docsByTrack[t.id];
+        if (!info || !info.rhyme) return "";
+        const parts = info.rhyme.split(/[;—]/);
+        const isHidden =
+          rhymeState.recallMode && !rhymeState.revealed[t.id] && parts.length > 1;
+        const displayRhyme = isHidden
+          ? `${parts[0].trim()}… (click Reveal)`
+          : info.rhyme;
+
+        return `
+          <div class="atlas-card">
+            <span class="badge" style="border-color:${t.color}; color:${t.color}">
+              ${t.icon} ${t.name}
+            </span>
+            <p style="margin-top:10px;">${escapeHtml(t.tagline)}</p>
+            <div class="rhyme-box" style="font-size:0.95rem; line-height:1.5;">
+              <strong>🎵</strong> ${escapeHtml(displayRhyme)}
+            </div>
+            ${
+              isHidden
+                ? `<button class="btn btn-secondary btn-sm" data-rhyme-reveal="${t.id}">👁️ Reveal Second Half</button>`
+                : ""
+            }
+            <div class="story-box" style="margin-top:10px;">
+              <strong>📖 Story:</strong> ${formatInlineCode(info.story)}
+            </div>
+            <a class="doc-link" href="${info.url}" target="_blank" rel="noopener">
+              📘 ${escapeHtml(info.label)} ↗
+            </a>
+          </div>`;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-rhyme-reveal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        rhymeState.revealed[btn.dataset.rhymeReveal] = true;
+        renderRhymesCentre();
+      });
+    });
   }
 
   // ---------------------------------------------------------------------------

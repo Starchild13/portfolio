@@ -31,6 +31,7 @@
         <button class="nav-btn" data-nav="codelab">Code Lab</button>
         <button class="nav-btn" data-nav="games">Daily Games</button>
         <button class="nav-btn" data-nav="interview">Interview &amp; Projects</button>
+        <button class="nav-btn" data-nav="rhymes">🎵 Rhyme Centre</button>
         <button class="nav-btn" data-nav="atlas">Concept Atlas</button>
       </nav>
 
@@ -207,6 +208,27 @@
           </div>
         </div>
         <div id="interview-stage">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- ==================== RHYME CENTRE ==================== -->
+      <section id="view-rhymes" class="view">
+        <div class="view-toolbar">
+          <div>
+            <h2>🎵 Rhyme Learning Centre</h2>
+            <p class="muted">Every Flutter &amp; Dart concept distilled into a memorable rhyme. Toggle Recall Mode to test yourself!</p>
+          </div>
+          <div class="filter-row">
+            <select id="rhyme-stage-filter" aria-label="Filter rhymes by stage">
+              <option value="all">All 9 Stages</option>
+            </select>
+            <button class="btn btn-secondary btn-sm" id="btn-rhyme-recall">
+              🧠 Recall Mode
+            </button>
+          </div>
+        </div>
+        <div class="atlas-grid" id="rhymes-grid">
           <!-- Populated by app.js -->
         </div>
       </section>
