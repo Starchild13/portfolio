@@ -463,10 +463,14 @@
     const val = diagState.filled[slot.id];
     const isActive = diagState.activeSlotId === slot.id;
     let statusCls = "";
+    let statusIcon = "";
     if (diagState.checked && val) {
-      statusCls = val === slot.answer ? "slot-correct" : "slot-wrong";
+      const ok = val === slot.answer;
+      statusCls = ok ? "slot-correct" : "slot-wrong";
+      statusIcon = ok ? "✓ " : "✕ ";
     } else if (diagState.checked && !val) {
       statusCls = "slot-wrong";
+      statusIcon = "✕ ";
     }
 
     return `
@@ -474,7 +478,7 @@
               data-slot-id="${slot.id}"
               title="${escapeHtml(slot.label)}">
         <span class="slot-label">${escapeHtml(slot.label)}</span>
-        <span class="slot-value">${val ? escapeHtml(val) : "Click to fill…"}</span>
+        <span class="slot-value">${statusIcon}${val ? escapeHtml(val) : "Click to fill…"}</span>
       </button>`;
   }
 
@@ -620,9 +624,10 @@
       diag.id
     );
 
-    const allCorrect =
-      diagState.checked &&
-      diag.slots.every((sl) => diagState.filled[sl.id] === sl.answer);
+    const correctCount = diag.slots.filter(
+      (sl) => diagState.filled[sl.id] === sl.answer
+    ).length;
+    const allCorrect = diagState.checked && correctCount === diag.slots.length;
 
     const ws = document.getElementById("diagram-workspace");
     ws.innerHTML = `
@@ -674,8 +679,8 @@
             <div class="meaning-title">
               ${
                 allCorrect
-                  ? "🎉 Diagram Mastered! (+40 XP)"
-                  : "🔍 Some slots need another look — click any red slot to clear & swap."
+                  ? `🎉 ${correctCount} / ${diag.slots.length} — Diagram Mastered! (+40 XP)`
+                  : `🔍 ${correctCount} / ${diag.slots.length} Slots Correct — click any ✕ slot to clear & swap.`
               }
             </div>
             <p>${formatInlineCode(diag.explanation)}</p>
