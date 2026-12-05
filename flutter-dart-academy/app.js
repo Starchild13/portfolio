@@ -323,6 +323,7 @@
 
     const q = quizState.queue[quizState.index];
     const track = DATA.tracks.find((t) => t.id === q.track);
+    const docInfo = window.ACADEMY_EXTRA?.docsByTrack[q.track];
     const options = getShuffledOptions(q);
     const prevRecord = state.answeredQuizzes[q.id];
 
@@ -336,6 +337,7 @@
             <span class="badge badge-neutral">${q.difficulty}</span>
             <span class="badge badge-type">${q.type}</span>
             ${prevRecord?.correct ? '<span class="badge badge-ok">✓ Mastered</span>' : ""}
+            ${docInfo ? `<a class="doc-link" style="margin:0; font-size:0.78rem;" href="${docInfo.url}" target="_blank" rel="noopener">📘 ${escapeHtml(docInfo.label)} ↗</a>` : ""}
           </div>
           <span class="quiz-counter">Question ${quizState.index + 1} of ${quizState.queue.length}</span>
         </div>
@@ -631,6 +633,11 @@
             <p class="muted">${formatInlineCode(diag.subtitle)}</p>
           </div>
           <div class="diag-controls">
+            ${
+              window.ACADEMY_EXTRA?.docsByTrack[diag.track]
+                ? `<a class="btn btn-secondary btn-sm" href="${window.ACADEMY_EXTRA.docsByTrack[diag.track].url}" target="_blank" rel="noopener">📘 Docs ↗</a>`
+                : ""
+            }
             <button class="btn btn-secondary btn-sm" id="btn-diag-hint">💡 Hint</button>
             <button class="btn btn-secondary btn-sm" id="btn-diag-reset">↺ Reset</button>
             <button class="btn btn-primary btn-sm" id="btn-diag-check">Check Diagram</button>
