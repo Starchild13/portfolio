@@ -55,6 +55,22 @@ window.ACADEMY_DATA = {
       color: "#34d399",
       tagline: "Three Trees, Keys, BuildContext, InheritedWidget & Isolates",
     },
+    {
+      id: "stage-7-nav-forms",
+      stage: 7,
+      name: "Stage 7: Navigation & Forms",
+      icon: "🧭",
+      color: "#60a5fa",
+      tagline: "Navigator/GoRouter, Form validation, controllers & JSON models",
+    },
+    {
+      id: "stage-8-testing-prod",
+      stage: 8,
+      name: "Stage 8: Testing & Production",
+      icon: "🚀",
+      color: "#c084fc",
+      tagline: "Widget tests, DevTools profiling, Semantics & MethodChannel",
+    },
   ],
 
   levels: [
@@ -64,6 +80,8 @@ window.ACADEMY_DATA = {
     { name: "Stage 4: Layout Whisperer", minXp: 560 },
     { name: "Stage 5: Async & State Pro", minXp: 850 },
     { name: "Stage 6: Flutter Architect", minXp: 1200 },
+    { name: "Stage 7: App Shipper", minXp: 1600 },
+    { name: "Stage 8: Principal Flutter Engineer", minXp: 2100 },
   ],
 
   quizzes: [
@@ -604,6 +622,86 @@ window.ACADEMY_DATA = {
         "Every `Element` inherits an O(1) map of `{Type: InheritedElement}` from its parent, and `dependOnInheritedWidgetOfExactType` subscribes *only* that calling `Element` to rebuild when `updateShouldNotify` returns `true`.",
       proTip:
         "Use `context.read<T>()` inside `onPressed` callbacks so the button doesn't unnecessarily subscribe to rebuilds!",
+    },
+
+    // --- STAGE 7: NAVIGATION & FORMS ---
+    {
+      id: "q-s7-1",
+      track: "stage-7-nav-forms",
+      difficulty: "Intermediate",
+      type: "Concept",
+      prompt: "Why does `Form` use a `GlobalKey<FormState>` when validating multiple `TextFormField`s?",
+      code: `final _formKey = GlobalKey<FormState>();\nif (_formKey.currentState!.validate()) { _formKey.currentState!.save(); }`,
+      options: [
+        "It lets the parent access `FormState.validate()` to trigger every descendant `TextFormField`'s validator in one call.",
+        "It encrypts all text fields automatically.",
+        "It makes `TextFormField`s `const`.",
+        "It persists form data to SQLite.",
+      ],
+      answer: 0,
+      meaning:
+        "`GlobalKey<FormState>` gives you a handle to the `Form`'s `State` object, so calling `.validate()` runs every child `TextFormField.validator` and displays inline error messages.",
+      proTip:
+        "Always dispose `TextEditingController`s in `State.dispose()` to avoid memory leaks.",
+    },
+    {
+      id: "q-s7-2",
+      track: "stage-7-nav-forms",
+      difficulty: "Intermediate",
+      type: "Concept",
+      prompt: "Why do production Flutter apps prefer declarative routing (`go_router`) over imperative `Navigator.push` everywhere?",
+      code: `GoRouter(routes: [GoRoute(path: '/items/:id', builder: ...)])`,
+      options: [
+        "Declarative URL-based routing handles deep links, web URLs, and auth redirects cleanly from one source of truth.",
+        "`Navigator.push` does not work on iOS.",
+        "`go_router` compiles routes into C++.",
+        "`Navigator.push` cannot pass arguments.",
+      ],
+      answer: 0,
+      meaning:
+        "Imperative `push`/`pop` works for simple flows, but deep links (`/orders/42`), web browser back/forward, and auth guards become tangled. `go_router` maps URLs directly to screen trees.",
+      proTip:
+        "Use `context.go('/path')` to replace the stack declaratively, or `context.push('/path')` to stack a modal/detail page.",
+    },
+
+    // --- STAGE 8: TESTING & PRODUCTION ---
+    {
+      id: "q-s8-1",
+      track: "stage-8-testing-prod",
+      difficulty: "Architecture",
+      type: "Concept",
+      prompt: "In Flutter widget tests, what is the difference between `tester.pump()` and `tester.pumpAndSettle()`?",
+      code: `await tester.tap(find.byIcon(Icons.add));\nawait tester.pump();`,
+      options: [
+        "`pump()` advances a single frame; `pumpAndSettle()` repeatedly pumps frames until all animations finish.",
+        "`pumpAndSettle()` deletes all widgets.",
+        "`pump()` only works on Android.",
+        "They are identical.",
+      ],
+      answer: 0,
+      meaning:
+        "Widget tests control time! `pump()` renders one frame (great for testing a loading spinner). `pumpAndSettle()` waits for route transitions or animations to finish—but will time out on infinite animations like `CircularProgressIndicator`!",
+      proTip:
+        "If a screen has an infinite spinner, use `pump(const Duration(milliseconds: 100))` instead of `pumpAndSettle()`.",
+    },
+    {
+      id: "q-s8-2",
+      track: "stage-8-testing-prod",
+      difficulty: "Architecture",
+      type: "Concept",
+      prompt: "How does Flutter communicate with native Swift/Kotlin APIs when no plugin exists?",
+      code: `const channel = MethodChannel('com.app/battery');\nfinal level = await channel.invokeMethod<int>('getLevel');`,
+      options: [
+        "Via asynchronous message passing over a `MethodChannel` (or type-safe `Pigeon` codegen).",
+        "By importing `.swift` files directly into Dart.",
+        "Via `SharedPreferences`.",
+        "Flutter cannot call native platform APIs.",
+      ],
+      answer: 0,
+      meaning:
+        "`MethodChannel` sends serialized messages asynchronously between Dart and the host platform (Kotlin/Swift/C++), keeping the UI thread non-blocking.",
+      proTip:
+        "For complex native APIs, use **Pigeon** to generate type-safe Dart/Kotlin/Swift channel bindings.",
     },
   ],
 

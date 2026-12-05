@@ -47,6 +47,20 @@ window.ACADEMY_EXTRA = {
         "The Architect (Widget) draws a new blueprint every frame. The Site Manager (Element) compares the new blueprint to the old one and keeps the building standing. The Painter (RenderObject) only repaints the wall that changed.",
       legend: "Ian Hickson (Flutter Co-Founder): 'The Element tree is why Flutter can rebuild thousands of Widgets per second at 120fps without breaking a sweat.'",
     },
+    "stage-7-nav-forms": {
+      label: "Flutter Navigation & Forms",
+      url: "https://docs.flutter.dev/ui/navigation",
+      story:
+        "Declarative routing (`GoRouter`) is like a train timetable: given any URL, the app knows the exact stack of stations to display—no matter how the user arrived.",
+      legend: "Flutter Docs: 'Use Form + GlobalKey<FormState> to validate all fields together, and always dispose TextEditingControllers.'",
+    },
+    "stage-8-testing-prod": {
+      label: "Testing & Performance Profiling",
+      url: "https://docs.flutter.dev/testing/overview",
+      story:
+        "Widget tests are a time machine: `tester.pump()` steps forward one frame at a time so you can inspect loading states, animations, and taps deterministically.",
+      legend: "Majid Hajian (Flutter GDE): 'Fast, deterministic widget tests give you the confidence to refactor production apps every single day.'",
+    },
   },
 
   codeChallenges: [
@@ -114,6 +128,28 @@ window.ACADEMY_EXTRA = {
         { code: "ListView.builder(", comment: "Lazily builds only visible list items on screen" },
         { code: "  itemCount: items.length,", comment: "Tells the sliver viewport total item count" },
         { code: "  itemBuilder: (_, i) => TodoTile(key: ValueKey(items[i].id)),", comment: "Pins each Element/State to its item ID across reorders" },
+      ],
+    },
+    {
+      id: "cc-s7",
+      stage: "Stage 7: Navigation & Forms",
+      title: "Validating a Form with GlobalKey",
+      docUrl: "https://docs.flutter.dev/cookbook/forms/validation",
+      lines: [
+        { code: "final _formKey = GlobalKey<FormState>();", comment: "Creates a handle to access FormState from above" },
+        { code: "if (_formKey.currentState!.validate()) {", comment: "Runs every child TextFormField validator" },
+        { code: "  context.go('/success');", comment: "Declaratively navigates to the success route" },
+      ],
+    },
+    {
+      id: "cc-s8",
+      stage: "Stage 8: Testing & Production",
+      title: "Deterministic Widget Test",
+      docUrl: "https://docs.flutter.dev/cookbook/testing/widget/introduction",
+      lines: [
+        { code: "await tester.pumpWidget(const MyApp());", comment: "Renders the root widget in the test environment" },
+        { code: "await tester.tap(find.byIcon(Icons.add));", comment: "Simulates a user tap on the add icon" },
+        { code: "await tester.pump();", comment: "Advances one frame to rebuild after the tap" },
       ],
     },
   ],
