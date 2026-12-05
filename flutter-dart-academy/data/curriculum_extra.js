@@ -61,6 +61,13 @@ window.ACADEMY_EXTRA = {
         "Widget tests are a time machine: `tester.pump()` steps forward one frame at a time so you can inspect loading states, animations, and taps deterministically.",
       legend: "Majid Hajian (Flutter GDE): 'Fast, deterministic widget tests give you the confidence to refactor production apps every single day.'",
     },
+    "stage-9-api-screens": {
+      label: "Networking & Fetch Data",
+      url: "https://docs.flutter.dev/cookbook/networking/fetch-data",
+      story:
+        "Your API layer is a border checkpoint: raw JSON (`Map<String, dynamic>`) is checked, validated (`statusCode == 200`), and converted into a typed Dart passport (`User.fromJson`) before entering your UI screens.",
+      legend: "Flutter Docs: 'Always handle loading, error, and offline states explicitly—never assume the network is fast or reliable.'",
+    },
   },
 
   codeChallenges: [
@@ -150,6 +157,17 @@ window.ACADEMY_EXTRA = {
         { code: "await tester.pumpWidget(const MyApp());", comment: "Renders the root widget in the test environment" },
         { code: "await tester.tap(find.byIcon(Icons.add));", comment: "Simulates a user tap on the add icon" },
         { code: "await tester.pump();", comment: "Advances one frame to rebuild after the tap" },
+      ],
+    },
+    {
+      id: "cc-s9",
+      stage: "Stage 9: Connectivity, APIs & Screens",
+      title: "HTTP Request + Typed JSON Model",
+      docUrl: "https://docs.flutter.dev/cookbook/networking/fetch-data",
+      lines: [
+        { code: "final res = await http.get(Uri.parse(url));", comment: "Sends an async HTTP GET request without blocking UI" },
+        { code: "if (res.statusCode != 200) throw Exception('HTTP error');", comment: "Fails fast on non-200 server responses" },
+        { code: "return Post.fromJson(jsonDecode(res.body));", comment: "Parses raw JSON into a type-safe Dart model" },
       ],
     },
   ],

@@ -71,6 +71,14 @@ window.ACADEMY_DATA = {
       color: "#c084fc",
       tagline: "Widget tests, DevTools profiling, Semantics & MethodChannel",
     },
+    {
+      id: "stage-9-api-screens",
+      stage: 9,
+      name: "Stage 9: Connectivity, APIs & Screens",
+      icon: "🌐",
+      color: "#fb7185",
+      tagline: "HTTP/REST requests, JSON models, offline state & full screens",
+    },
   ],
 
   levels: [
@@ -702,6 +710,103 @@ window.ACADEMY_DATA = {
         "`MethodChannel` sends serialized messages asynchronously between Dart and the host platform (Kotlin/Swift/C++), keeping the UI thread non-blocking.",
       proTip:
         "For complex native APIs, use **Pigeon** to generate type-safe Dart/Kotlin/Swift channel bindings.",
+    },
+
+    // --- STAGE 9: CONNECTIVITY, APIS & SCREENS ---
+    {
+      id: "q-s9-1",
+      track: "stage-9-api-screens",
+      difficulty: "Intermediate",
+      type: "Concept",
+      prompt: "When making an HTTP GET request in Flutter, why should you parse `jsonDecode(res.body)` into a typed Dart class (`User.fromJson`) instead of using `Map<String, dynamic>` everywhere?",
+      code: `final res = await http.get(Uri.parse('https://api.example.com/user'));\nif (res.statusCode == 200) {\n  return User.fromJson(jsonDecode(res.body) as Map<String, dynamic>);\n}`,
+      options: [
+        "Typed models give compile-time safety, IDE autocomplete, and catch missing/wrong JSON keys at the boundary.",
+        "`Map<String, dynamic>` cannot be used inside `FutureBuilder`.",
+        "`User.fromJson` automatically caches the response on disk.",
+        "`http.get` only returns `User` objects.",
+      ],
+      answer: 0,
+      meaning:
+        "Keeping raw `Map<String, dynamic>` in your UI widgets leads to runtime `NoSuchMethodError` or typo bugs (`data['nmae']`). Parsing into a typed model at the API boundary keeps your widgets clean and safe.",
+      proTip:
+        "Always check `res.statusCode == 200` (or `200..299`) AND wrap network calls in `try { ... } on SocketException` / `TimeoutException`.",
+    },
+    {
+      id: "q-s9-2",
+      track: "stage-9-api-screens",
+      difficulty: "Intermediate",
+      type: "Concept",
+      prompt: "How should a Flutter screen handle **Connectivity** (`connectivity_plus`) and offline states?",
+      code: `StreamBuilder<List<ConnectivityResult>>(\n  stream: Connectivity().onConnectivityChanged,\n  builder: (context, snap) => ...,\n)`,
+      options: [
+        "Listen to `onConnectivityChanged` to show an offline banner or retry button, while still handling failed HTTP requests gracefully.",
+        "Crash the app if Wi-Fi is off.",
+        "Assume `ConnectivityResult.wifi` guarantees the server is reachable.",
+        "Call `Connectivity().checkConnectivity()` inside `build()`.",
+      ],
+      answer: 0,
+      meaning:
+        "Being connected to Wi-Fi doesn't guarantee internet access! Use `onConnectivityChanged` for instant UI feedback (offline banner), and still handle `SocketException` / timeouts on actual API calls.",
+      proTip:
+        "Pair `RefreshIndicator` with your `ListView` so users can pull-to-refresh once they're back online.",
+    },
+    {
+      id: "q-s9-3",
+      track: "stage-9-api-screens",
+      difficulty: "Foundations",
+      type: "Concept",
+      prompt: "When building a full **Screen** in Flutter, what do `SafeArea` and `ScaffoldMessenger.of(context).showSnackBar(...)` do?",
+      code: `Scaffold(\n  body: SafeArea(\n    child: RefreshIndicator(onRefresh: _reload, child: ...),\n  ),\n)`,
+      options: [
+        "`SafeArea` pads content away from notches/status bars; `ScaffoldMessenger` shows toast-like SnackBars across the screen.",
+        "`SafeArea` encrypts API requests.",
+        "`ScaffoldMessenger` replaces `Navigator`.",
+        "`SafeArea` is only for Android.",
+      ],
+      answer: 0,
+      meaning:
+        "Modern phones have notches, Dynamic Islands, and gesture bars. `SafeArea` automatically insets your screen body using `MediaQuery.paddingOf(context)`, while `ScaffoldMessenger` displays feedback banners/errors cleanly.",
+      proTip:
+        "Check `if (!context.mounted) return;` before calling `ScaffoldMessenger.of(context).showSnackBar(...)` after an `await`!",
+    },
+    {
+      id: "q-s9-4",
+      track: "stage-9-api-screens",
+      difficulty: "Intermediate",
+      type: "Concept",
+      prompt: "When should you use implicit animations (`AnimatedContainer`, `AnimatedOpacity`) vs explicit (`AnimationController`)?",
+      code: `AnimatedContainer(\n  duration: const Duration(milliseconds: 300),\n  width: _expanded ? 240 : 120,\n)`,
+      options: [
+        "Use implicit `Animated*` widgets for simple property transitions; use `AnimationController` for repeating, staggered, or gesture-driven animations.",
+        "`AnimatedContainer` requires `TickerProviderStateMixin`.",
+        "`AnimationController` cannot be disposed.",
+        "Implicit animations don't work on iOS.",
+      ],
+      answer: 0,
+      meaning:
+        "Implicit animations (`AnimatedContainer`, `TweenAnimationBuilder`) automatically animate whenever a target value changes—zero boilerplate! Reach for `AnimationController` when you need `repeat()`, `reverse()`, or custom curves.",
+      proTip:
+        "Always dispose `AnimationController` in `State.dispose()` before `super.dispose()`.",
+    },
+    {
+      id: "q-s9-5",
+      track: "stage-9-api-screens",
+      difficulty: "Intermediate",
+      type: "Concept",
+      prompt: "In Flutter, when should you use `SharedPreferences` vs a local database (`sqflite` / `drift`)?",
+      code: `final prefs = await SharedPreferences.getInstance();\nawait prefs.setBool('darkMode', true);`,
+      options: [
+        "`SharedPreferences` is for small key-value settings (theme, onboarding flag); `sqflite`/`drift` is for structured, queryable, or large datasets.",
+        "`SharedPreferences` is encrypted by default for passwords.",
+        "`sqflite` cannot store integers.",
+        "They are identical.",
+      ],
+      answer: 0,
+      meaning:
+        "`SharedPreferences` loads a small XML/plist map into memory—great for user preferences, terrible for 10,000 rows. Use `flutter_secure_storage` for tokens/secrets and `sqflite`/`drift` for relational data.",
+      proTip:
+        "Never store auth tokens in plain `SharedPreferences`; use `flutter_secure_storage` (Keychain/Keystore).",
     },
   ],
 
