@@ -884,6 +884,25 @@ window.ACADEMY_DATA = {
       proTip:
         "Never store auth tokens in plain `SharedPreferences`; use `flutter_secure_storage` (Keychain/Keystore).",
     },
+    {
+      id: "q-s9-6",
+      track: "stage-9-api-screens",
+      difficulty: "Architecture",
+      type: "Concept",
+      prompt: "Why do scalable Flutter apps use **Feature-First Modularisation** (`features/auth/`, `features/orders/`) + the **Repository Pattern**?",
+      code: `lib/\n  features/orders/\n    data/orders_repository.dart\n    presentation/orders_screen.dart`,
+      options: [
+        "It decouples UI widgets from backend details (REST, Firebase, Supabase), making features easy to test, swap, and scale.",
+        "Flutter refuses to compile unless folders are named `features/`.",
+        "It automatically generates REST endpoints.",
+        "It eliminates the need for `pubspec.yaml`.",
+      ],
+      answer: 0,
+      meaning:
+        "When your `OrdersScreen` talks to an `OrdersRepository` interface instead of raw `http.get` or `FirebaseFirestore.instance`, you can swap backends or mock data in tests without touching a single widget.",
+      proTip:
+        "Use `Dio` interceptors (or an `http.BaseClient`) to attach auth `Bearer` tokens and refresh expired JWTs in one central place.",
+    },
   ],
 
   diagrams: [
