@@ -35,7 +35,14 @@
     return h >>> 0;
   }
 
-  function seededShuffle(arr, seedStr) {
+  function randomShuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
     const copy = arr.slice();
     let seed = hashString(seedStr);
     for (let i = copy.length - 1; i > 0; i--) {
@@ -265,8 +272,13 @@
   function buildQuizQueue() {
     let pool = DATA.quizzes.slice();
     if (quizState.smartMode) {
-      const smart = getSmartReviewList();
-      pool = smart.length ? smart : pool;
+      const missedSet = new Set(state.missedQueue);
+      const missed = randomShuffle(pool.filter((q) => missedSet.has(q.id)));
+      const unseen = randomShuffle(pool.filter((q) => !state.answeredQuizzes[q.id]));
+      const rest = randomShuffle(
+        pool.filter((q) => !missedSet.has(q.id) && state.answeredQuizzes[q.id])
+      );
+      pool = [...missed, ...unseen, ...rest];
     } else {
       if (quizState.track !== "all") {
         pool = pool.filter((q) => q.track === quizState.track);
@@ -274,20 +286,19 @@
       if (quizState.difficulty !== "all") {
         pool = pool.filter((q) => q.difficulty === quizState.difficulty);
       }
+      pool = randomShuffle(pool);
     }
     quizState.queue = pool;
     quizState.index = 0;
     quizState.selectedOption = null;
     quizState.submitted = false;
+    quizState.shuffledMap = {};
   }
 
   function getShuffledOptions(q) {
     if (!quizState.shuffledMap[q.id]) {
       const mapped = q.options.map((text, origIdx) => ({ text, origIdx }));
-      quizState.shuffledMap[q.id] = seededShuffle(
-        mapped,
-        getTodayKey() + "-" + q.id
-      );
+      quizState.shuffledMap[q.id] = randomShuffle(mapped);
     }
     return quizState.shuffledMap[q.id];
   }
