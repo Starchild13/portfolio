@@ -440,6 +440,25 @@ window.ACADEMY_DATA = {
       proTip:
         "Use `const` on leaf widgets and static wrappers, especially inside animations or frequently rebuilding parents.",
     },
+    {
+      id: "q-s3-5",
+      track: "stage-3-first-ui",
+      difficulty: "Very Easy",
+      type: "Concept",
+      prompt: "When does a Flutter widget take `child:` (singular) vs `children:` (plural `List<Widget>`)?",
+      code: `Center(\n  child: Column(\n    children: [Text('A'), Text('B')],\n  ),\n)`,
+      options: [
+        "Single-child widgets (`Center`, `Padding`, `Container`, `Expanded`) wrap ONE `child:`; multi-child layouts (`Row`, `Column`, `Stack`, `ListView`) arrange a `List` of `children:`.",
+        "`child:` is only for `Text`; `children:` is only for `Button`.",
+        "They are interchangeable on every widget.",
+        "`children:` only accepts `StatelessWidget`s.",
+      ],
+      answer: 0,
+      meaning:
+        "Widgets like `Center`, `Padding`, and `SizedBox` only modify or position **one** widget (`child:`). Layout widgets like `Row`, `Column`, `Stack`, and `Wrap` lay out **multiple** widgets (`children: [...]`).",
+      proTip:
+        "Under the hood, single-child widgets use `SingleChildRenderObjectWidget`, while multi-child widgets use `MultiChildRenderObjectWidget`!",
+    },
 
     // --- STAGE 4: LAYOUT & CONSTRAINTS ---
     {
