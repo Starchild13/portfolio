@@ -822,7 +822,12 @@ window.PORTFOLIO_TRANSLATIONS = {
     "406 Photos · Apr 2026 · Google Photos Album →": "406 photos · Avr. 2026 · Album Google Photos →",
     "112 Photos · Mar 2026 · Google Photos Album →": "112 photos · Mars 2026 · Album Google Photos →",
     "242 Photos · Feb 2026 · Google Photos Album →": "242 photos · Févr. 2026 · Album Google Photos →",
-    "283 Photos · Nov 2025 · Google Photos Album →": "283 photos · Nov. 2025 · Album Google Photos →"
+    "283 Photos · Nov 2025 · Google Photos Album →": "283 photos · Nov. 2025 · Album Google Photos →",
+    "Android · Modular Compose": "Android · Compose Modulaire",
+    "Advanced modular Android application designed to help users overcome nail-biting habits through interactive distraction games, guided coping exercises, AI-powered social support coaching, and robust score/level tracking.": "Application Android modulaire avancée conçue pour aider les utilisateurs à surmonter l'onychophagie grâce à des jeux de distraction interactifs, des exercices guidés, un coaching social propulsé par l'IA et un suivi complet des scores et niveaux.",
+    "Modular Kotlin": "Kotlin Modulaire",
+    "AI Coaching": "Coaching IA",
+    "Coping Games": "Jeux de gestion"
   },
   "de": {
     "\"Empowering Tech Voices: Insights from Jessica Randall\" — exploring the intersection of pure mathematics, Android development, public speaking, and community-driven learning.": "„Empowering Tech Voices: Insights from Jessica Randall“ – Erkundung der Schnittstelle zwischen reiner Mathematik, Android-Entwicklung, öffentlichem Reden und gemeinschaftsorientiertem Lernen.",
@@ -1646,7 +1651,12 @@ window.PORTFOLIO_TRANSLATIONS = {
     "406 Photos · Apr 2026 · Google Photos Album →": "406 Fotos · Apr 2026 · Google Fotos Album →",
     "112 Photos · Mar 2026 · Google Photos Album →": "112 Fotos · Mär 2026 · Google Fotos Album →",
     "242 Photos · Feb 2026 · Google Photos Album →": "242 Fotos · Feb 2026 · Google Fotos Album →",
-    "283 Photos · Nov 2025 · Google Photos Album →": "283 Fotos · Nov 2025 · Google Fotos Album →"
+    "283 Photos · Nov 2025 · Google Photos Album →": "283 Fotos · Nov 2025 · Google Fotos Album →",
+    "Android · Modular Compose": "Android · Modulares Compose",
+    "Advanced modular Android application designed to help users overcome nail-biting habits through interactive distraction games, guided coping exercises, AI-powered social support coaching, and robust score/level tracking.": "Fortschrittliche modulare Android-App, die Nutzern hilft, Nägelkauen durch interaktive Ablenkungsspiele, geführte Bewältigungsübungen, KI-gestütztes soziales Coaching sowie Punkte- und Level-Tracking zu überwinden.",
+    "Modular Kotlin": "Modulares Kotlin",
+    "AI Coaching": "KI-Coaching",
+    "Coping Games": "Bewältigungsspiele"
   },
   "it": {
     "\"Empowering Tech Voices: Insights from Jessica Randall\" — exploring the intersection of pure mathematics, Android development, public speaking, and community-driven learning.": "\"Empowering Tech Voices: Insights from Jessica Randall\" - esplora l'intersezione tra matematica pura, sviluppo Android, parlare in pubblico e apprendimento guidato dalla comunità.",
@@ -2470,7 +2480,12 @@ window.PORTFOLIO_TRANSLATIONS = {
     "406 Photos · Apr 2026 · Google Photos Album →": "406 foto · Apr 2026 · Album Google Foto →",
     "112 Photos · Mar 2026 · Google Photos Album →": "112 foto · Mar 2026 · Album Google Foto →",
     "242 Photos · Feb 2026 · Google Photos Album →": "242 foto · Feb 2026 · Album Google Foto →",
-    "283 Photos · Nov 2025 · Google Photos Album →": "283 foto · Nov 2025 · Album Google Foto →"
+    "283 Photos · Nov 2025 · Google Photos Album →": "283 foto · Nov 2025 · Album Google Foto →",
+    "Android · Modular Compose": "Android · Compose Modulare",
+    "Advanced modular Android application designed to help users overcome nail-biting habits through interactive distraction games, guided coping exercises, AI-powered social support coaching, and robust score/level tracking.": "Applicazione Android modulare avanzata progettata per aiutare gli utenti a superare l'onicofagia tramite giochi interattivi di distrazione, esercizi guidati, coaching sociale basato su IA e monitoraggio di punteggi e livelli.",
+    "Modular Kotlin": "Kotlin Modulare",
+    "AI Coaching": "Coaching IA",
+    "Coping Games": "Giochi di supporto"
   },
   "pt": {
     "\"Empowering Tech Voices: Insights from Jessica Randall\" — exploring the intersection of pure mathematics, Android development, public speaking, and community-driven learning.": "\"Empowering Tech Voices: Insights from Jessica Randall\" — explorando a interseção entre matemática pura, desenvolvimento Android, falar em público e aprendizagem orientada para a comunidade.",
@@ -3294,6 +3309,11 @@ window.PORTFOLIO_TRANSLATIONS = {
     "406 Photos · Apr 2026 · Google Photos Album →": "406 fotos · Abr 2026 · Álbum Google Fotos →",
     "112 Photos · Mar 2026 · Google Photos Album →": "112 fotos · Mar 2026 · Álbum Google Fotos →",
     "242 Photos · Feb 2026 · Google Photos Album →": "242 fotos · Fev 2026 · Álbum Google Fotos →",
-    "283 Photos · Nov 2025 · Google Photos Album →": "283 fotos · Nov 2025 · Álbum Google Fotos →"
+    "283 Photos · Nov 2025 · Google Photos Album →": "283 fotos · Nov 2025 · Álbum Google Fotos →",
+    "Android · Modular Compose": "Android · Compose Modular",
+    "Advanced modular Android application designed to help users overcome nail-biting habits through interactive distraction games, guided coping exercises, AI-powered social support coaching, and robust score/level tracking.": "Aplicação Android modular avançada concebida para ajudar os utilizadores a superar o hábito de roer as unhas através de jogos interativos de distração, exercícios guiados, coaching social com IA e acompanhamento de pontuações e níveis.",
+    "Modular Kotlin": "Kotlin Modular",
+    "AI Coaching": "Coaching de IA",
+    "Coping Games": "Jogos de apoio"
   }
 };
