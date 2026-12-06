@@ -343,6 +343,25 @@ window.ACADEMY_DATA = {
       proTip:
         "Records have structural equality built in, so `(1, 'a') == (1, 'a')` is `true` without overriding `==` or `hashCode`!",
     },
+    {
+      id: "q-s2-6",
+      track: "stage-2-oop-null",
+      difficulty: "Intermediate",
+      type: "Concept",
+      prompt: "In Dart OOP, what is the difference between `extends`, `implements`, and `with` (`mixin`)?",
+      code: `class Duck extends Bird with Swimmer implements Flyer { ... }`,
+      options: [
+        "`extends` inherits implementation (single parent); `implements` forces overriding every method (interface); `with` mixes in reusable behavior.",
+        "A class can `extends` multiple classes at once.",
+        "`implements` copies all method bodies automatically.",
+        "`mixin` cannot have methods.",
+      ],
+      answer: 0,
+      meaning:
+        "Dart has single inheritance (`extends`), multiple interfaces (`implements`), and reusable code-sharing (`with` + `mixin`—like `SingleTickerProviderStateMixin` for Flutter animations!).",
+      proTip:
+        "Use `factory` constructors when you want to return a cached instance, a subtype, or parse JSON (`factory User.fromJson(...)`).",
+    },
 
     // --- STAGE 3: FIRST FLUTTER UI ---
     {
@@ -498,6 +517,25 @@ window.ACADEMY_DATA = {
         "`Expanded` is literally `Flexible(fit: FlexFit.tight)`. Tight means 'you MUST be this exact flex size.' Loose (`Flexible` default) means 'you can be up to this flex size, or smaller if you don't need it.'",
       proTip:
         "Use `Expanded` for equal/proportional splits or long `Text` that must wrap instead of overflowing a `Row`.",
+    },
+    {
+      id: "q-s4-5",
+      track: "stage-4-layout",
+      difficulty: "Intermediate",
+      type: "Concept",
+      prompt: "When should you use `LayoutBuilder` vs `Wrap` for responsive Flutter layouts?",
+      code: `LayoutBuilder(\n  builder: (context, constraints) => constraints.maxWidth > 600\n      ? const TabletGrid()\n      : const MobileList(),\n)`,
+      options: [
+        "`LayoutBuilder` adapts to parent `BoxConstraints` (e.g. mobile vs tablet); `Wrap` flows children onto the next line automatically.",
+        "`Wrap` crashes if children exceed screen width.",
+        "`LayoutBuilder` only works inside `SliverList`.",
+        "They are identical.",
+      ],
+      answer: 0,
+      meaning:
+        "`LayoutBuilder` gives you the exact `BoxConstraints` passed by the parent so you can switch layouts cleanly. `Wrap` is a `Row`/`Column` that wraps overflowing chips or tags onto the next line.",
+      proTip:
+        "Use `MediaQuery.sizeOf(context)` instead of `MediaQuery.of(context).size` so your widget only rebuilds when size changes!",
     },
 
     // --- STAGE 5: ASYNC DART & APP STATE ---
@@ -902,6 +940,25 @@ window.ACADEMY_DATA = {
         "When your `OrdersScreen` talks to an `OrdersRepository` interface instead of raw `http.get` or `FirebaseFirestore.instance`, you can swap backends or mock data in tests without touching a single widget.",
       proTip:
         "Use `Dio` interceptors (or an `http.BaseClient`) to attach auth `Bearer` tokens and refresh expired JWTs in one central place.",
+    },
+    {
+      id: "q-s9-7",
+      track: "stage-9-api-screens",
+      difficulty: "Intermediate",
+      type: "Concept",
+      prompt: "How do `Hero` animations and `AnimatedBuilder` + `Tween` make Flutter UIs feel fluid?",
+      code: `Hero(tag: 'avatar-1', child: CircleAvatar(...))`,
+      options: [
+        "`Hero` flies a shared widget smoothly between two routes; `AnimatedBuilder` rebuilds only the animated subtree at 60/120fps.",
+        "`Hero` only works on Android.",
+        "`AnimatedBuilder` requires `GlobalKey`.",
+        "Both block the main Isolate.",
+      ],
+      answer: 0,
+      meaning:
+        "Matching `Hero(tag: ...)` across two screens automatically interpolates position & size during navigation. For custom animations, `AnimatedBuilder` passes a static `child` so non-animated widgets aren't rebuilt every frame.",
+      proTip:
+        "Always pass the unchanging subtree to `AnimatedBuilder`'s `child:` parameter for maximum 120fps efficiency.",
     },
   ],
 
