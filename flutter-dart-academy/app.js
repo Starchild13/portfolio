@@ -1610,8 +1610,41 @@
         ? DATA.tracks
         : DATA.tracks.filter((t) => t.id === rhymeState.stage);
 
+    const inDepth = (extra.inDepthRhymes || []).filter(
+      (r) => rhymeState.stage === "all" || r.stage === rhymeState.stage
+    );
+
+    const inDepthHtml = inDepth
+      .map((item) => {
+        const track = DATA.tracks.find((t) => t.id === item.stage);
+        const parts = item.rhyme.split(/[;—]/);
+        const isHidden =
+          rhymeState.recallMode && !rhymeState.revealed[item.id] && parts.length > 1;
+        const displayRhyme = isHidden
+          ? `${parts[0].trim()}… (click Reveal)`
+          : item.rhyme;
+
+        return `
+          <div class="atlas-card">
+            <span class="badge" style="border-color:${track.color}; color:${track.color}">
+              ${track.icon} ${escapeHtml(item.concept)}
+            </span>
+            <div class="rhyme-box" style="font-size:0.95rem; line-height:1.5; margin-top:12px;">
+              <strong>🎵</strong> ${escapeHtml(displayRhyme)}
+            </div>
+            ${
+              isHidden
+                ? `<button class="btn btn-secondary btn-sm" data-rhyme-reveal="${item.id}">👁️ Reveal Second Half</button>`
+                : ""
+            }
+            <p style="margin-top:8px;">${formatInlineCode(item.meaning)}</p>
+            <pre class="code-block" style="margin-bottom:0;"><code>${escapeHtml(item.code)}</code></pre>
+          </div>`;
+      })
+      .join("");
+
     const grid = document.getElementById("rhymes-grid");
-    grid.innerHTML = tracks
+    grid.innerHTML = inDepthHtml + tracks
       .map((t) => {
         const info = extra.docsByTrack[t.id];
         if (!info || !info.rhyme) return "";
