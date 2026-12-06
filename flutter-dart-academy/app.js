@@ -154,6 +154,7 @@
     if (viewName === "games") renderGameView();
     if (viewName === "interview") renderInterviewView();
     if (viewName === "rhymes") renderRhymesCentre();
+    if (viewName === "book") renderCartoonBook();
     if (viewName === "atlas") renderAtlas();
   }
 
@@ -1684,6 +1685,124 @@
         rhymeState.revealed[btn.dataset.rhymeReveal] = true;
         renderRhymesCentre();
       });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Visual Cartoon Book
+  // ---------------------------------------------------------------------------
+  let bookState = {
+    chapterIdx: 0,
+    selectedOpt: null,
+    submitted: false,
+  };
+
+  function renderCartoonBook() {
+    const chapters = window.CARTOON_BOOK || [];
+    if (!chapters.length) return;
+    const ch = chapters[bookState.chapterIdx];
+
+    const sel = document.getElementById("book-chapter-selector");
+    sel.innerHTML = chapters
+      .map(
+        (c, i) => `
+      <button class="diag-tab ${i === bookState.chapterIdx ? "active" : ""}" data-book-ch="${i}">
+        Ch ${c.chapter}: ${escapeHtml(c.title)}
+      </button>`
+      )
+      .join("");
+
+    sel.querySelectorAll("[data-book-ch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bookState.chapterIdx = Number(btn.dataset.bookCh);
+        bookState.selectedOpt = null;
+        bookState.submitted = false;
+        renderCartoonBook();
+      });
+    });
+
+    const stage = document.getElementById("book-stage");
+    stage.innerHTML = `
+      <div class="comic-book-page" style="border-color:${ch.color};">
+        <div class="quiz-meta-row">
+          <span class="badge" style="border-color:${ch.color}; color:${ch.color}">
+            CHAPTER ${ch.chapter} OF ${chapters.length}
+          </span>
+          <span class="muted">${escapeHtml(ch.subtitle)}</span>
+        </div>
+        <h2 style="margin:4px 0 14px;">${escapeHtml(ch.title)}</h2>
+
+        <div class="comic-panel">
+          ${ch.svg}
+          <div class="speech-bubble">${escapeHtml(ch.bubble)}</div>
+        </div>
+
+        <p class="comic-story">${formatInlineCode(ch.story)}</p>
+
+        <div class="chapter-quiz-box">
+          <div class="eyebrow" style="margin-bottom:6px;">CHAPTER ${ch.chapter} MINI-QUIZ</div>
+          <h4 style="margin:0 0 12px;">${formatInlineCode(ch.quiz.prompt)}</h4>
+          <div class="options-list">
+            ${ch.quiz.options
+              .map((opt, i) => {
+                let cls = "option-btn";
+                if (bookState.submitted) {
+                  if (i === ch.quiz.answer) cls += " correct";
+                  else if (i === bookState.selectedOpt) cls += " wrong";
+                }
+                return `
+                  <button class="${cls}" data-bq-opt="${i}" ${bookState.submitted ? "disabled" : ""}>
+                    <span class="opt-key">${i + 1}</span>
+                    <span class="opt-text">${formatInlineCode(opt)}</span>
+                  </button>`;
+              })
+              .join("")}
+          </div>
+          ${
+            bookState.submitted
+              ? `<div class="meaning-box ${bookState.selectedOpt === ch.quiz.answer ? "is-correct" : "is-wrong"}">
+                   <div class="meaning-title">${bookState.selectedOpt === ch.quiz.answer ? "✅ Chapter Cleared! (+20 XP)" : "❌ Almost!"}</div>
+                   <p>${formatInlineCode(ch.quiz.why)}</p>
+                 </div>`
+              : ""
+          }
+        </div>
+
+        <div class="quiz-actions" style="justify-content:space-between; margin-top:18px;">
+          <button class="btn btn-secondary btn-sm" id="btn-book-prev" ${bookState.chapterIdx === 0 ? "disabled" : ""}>
+            ← Prev Chapter
+          </button>
+          <button class="btn btn-primary btn-sm" id="btn-book-next" ${bookState.chapterIdx === chapters.length - 1 ? "disabled" : ""}>
+            Next Chapter →
+          </button>
+        </div>
+      </div>`;
+
+    stage.querySelectorAll("[data-bq-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        bookState.selectedOpt = Number(btn.dataset.bqOpt);
+        bookState.submitted = true;
+        if (bookState.selectedOpt === ch.quiz.answer) awardXp(20);
+        renderCartoonBook();
+      });
+    });
+
+    document.getElementById("btn-book-prev").addEventListener("click", () => {
+      if (bookState.chapterIdx > 0) {
+        bookState.chapterIdx -= 1;
+        bookState.selectedOpt = null;
+        bookState.submitted = false;
+        renderCartoonBook();
+      }
+    });
+
+    document.getElementById("btn-book-next").addEventListener("click", () => {
+      if (bookState.chapterIdx < chapters.length - 1) {
+        bookState.chapterIdx += 1;
+        bookState.selectedOpt = null;
+        bookState.submitted = false;
+        renderCartoonBook();
+      }
     });
   }
 

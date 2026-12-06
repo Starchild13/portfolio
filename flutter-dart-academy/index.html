@@ -32,6 +32,7 @@
         <button class="nav-btn" data-nav="games">Daily Games</button>
         <button class="nav-btn" data-nav="interview">Interview &amp; Projects</button>
         <button class="nav-btn" data-nav="rhymes">🎵 Rhyme Centre</button>
+        <button class="nav-btn" data-nav="book">📖 Cartoon Book</button>
         <button class="nav-btn" data-nav="atlas">Concept Atlas</button>
       </nav>
 
@@ -233,6 +234,22 @@
         </div>
       </section>
 
+      <!-- ==================== CARTOON BOOK ==================== -->
+      <section id="view-book" class="view">
+        <div class="view-toolbar">
+          <div>
+            <h2>📖 Dash &amp; Dart's Big Adventure</h2>
+            <p class="muted">An illustrated cartoon book for visual learners — with a quiz at every chapter!</p>
+          </div>
+          <div class="diagram-selector" id="book-chapter-selector">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+        <div id="book-stage">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
       <!-- ==================== CONCEPT ATLAS ==================== -->
       <section id="view-atlas" class="view">
         <div class="view-toolbar">
@@ -250,6 +267,7 @@
 
   <script src="data/curriculum.js"></script>
   <script src="data/curriculum_extra.js"></script>
+  <script src="data/cartoon_book.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
