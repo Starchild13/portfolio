@@ -102,6 +102,24 @@ const KNOWN_SCREENSHOTS = {
     { title: 'Tuple View', url: 'https://raw.githubusercontent.com/Starchild13/Factor_App/master/screenshots/TupleView.png' },
     { title: 'Solution Reveal', url: 'https://raw.githubusercontent.com/Starchild13/Factor_App/master/screenshots/SolutionReveal.png' },
     { title: 'Times Tables & Flash Cards', url: 'https://raw.githubusercontent.com/Starchild13/Factor_App/master/screenshots/TimesTableAndFlashCards.png' }
+  ],
+  'NailBiteBreaker': [
+    { title: 'Phone Home', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Phone%20Screen%20shots/homescreen.png' },
+    { title: 'Phone Coping Tools', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Phone%20Screen%20shots/copingtools.png' },
+    { title: 'Phone Games', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Phone%20Screen%20shots/games.png' },
+    { title: 'Phone Habit Dashboard', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Phone%20Screen%20shots/progress.png' },
+    { title: 'Phone Progress & Badges', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Phone%20Screen%20shots/badges.png' },
+    { title: 'Phone Affirmation Mirror', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Phone%20Screen%20shots/affirmationmirror.png' },
+    { title: 'Phone Breathing Exercise', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Phone%20Screen%20shots/breathingexercise.png' },
+    { title: 'Phone Support Chat', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Phone%20Screen%20shots/supportfriend.png' },
+    { title: 'Tablet Home', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Tablet%20Screen%20shots/home.png' },
+    { title: 'Tablet Coping Tools', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Tablet%20Screen%20shots/coping_tools.png' },
+    { title: 'Tablet Games', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Tablet%20Screen%20shots/games.png' },
+    { title: 'Tablet Habit Dashboard', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Tablet%20Screen%20shots/habit_dashboard.png' },
+    { title: 'Tablet Progress', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Tablet%20Screen%20shots/progress.png' },
+    { title: 'Tablet Mirror', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Tablet%20Screen%20shots/mirror.png' },
+    { title: 'Tablet Breathing', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Tablet%20Screen%20shots/breathing.png' },
+    { title: 'Tablet Support Chat', url: 'https://raw.githubusercontent.com/Starchild13/NailBiteBreaker/master/Tablet%20Screen%20shots/chat.png' }
   ]
 };
 
