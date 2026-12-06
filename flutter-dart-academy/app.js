@@ -43,6 +43,8 @@
     }
     return copy;
   }
+
+  function seededShuffle(arr, seedStr) {
     const copy = arr.slice();
     let seed = hashString(seedStr);
     for (let i = copy.length - 1; i > 0; i--) {
